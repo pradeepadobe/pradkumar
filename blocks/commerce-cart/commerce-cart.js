@@ -39,6 +39,7 @@ import {
   getProductLink,
   renderCartItemPromotions,
 } from '../../scripts/commerce.js';
+import { computeEstimatedDeliveryDate } from '../../scripts/commerce-cart-delivery-estimate.js';
 
 export default async function decorate(block) {
   // Configuration
@@ -62,6 +63,7 @@ export default async function decorate(block) {
   // Modal state
   let currentModal = null;
   let currentNotification = null;
+  let $deliveryEstimate;
 
   // Layout
   const fragment = document.createRange().createContextualFragment(`
@@ -205,6 +207,16 @@ export default async function decorate(block) {
           });
         },
 
+        CartSummaryFooter: (ctx) => {
+          // Mount once at list level, including when the cart is empty.
+          if ($deliveryEstimate) return;
+          $deliveryEstimate = document.createElement('div');
+          $deliveryEstimate.className = 'cart-summary-delivery-estimate';
+          $deliveryEstimate.setAttribute('role', 'status');
+          $deliveryEstimate.setAttribute('aria-live', 'polite');
+          ctx.appendChild($deliveryEstimate);
+        },
+
         Footer: (ctx) => {
           // Promotion / discount rule labels
           renderCartItemPromotions(ctx);
@@ -310,6 +322,18 @@ export default async function decorate(block) {
       const isEmpty = !cartData || cartData.totalQuantity < 1;
       $giftOptions.style.display = isEmpty ? 'none' : '';
       $rightColumn.style.display = isEmpty ? 'none' : '';
+
+      if ($deliveryEstimate) {
+        if (isEmpty) {
+          $deliveryEstimate.textContent = '';
+        } else {
+          // Deliberately a browser-only placeholder rule, not a carrier promise.
+          const date = computeEstimatedDeliveryDate(new Date(), 5);
+          const locale = document.documentElement.lang || navigator.language || 'en-US';
+          const formattedDate = new Intl.DateTimeFormat(locale, { dateStyle: 'medium' }).format(date);
+          $deliveryEstimate.textContent = `Estimated delivery (+5 business days from today): ${formattedDate}`;
+        }
+      }
 
       if (!cartViewEventPublished) {
         cartViewEventPublished = true;

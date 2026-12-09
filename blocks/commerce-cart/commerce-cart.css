@@ -34,6 +34,13 @@
   justify-content: space-between;
 }
 
+.commerce-cart .cart-summary-delivery-estimate {
+  min-height: 1.5rem;
+  font: var(--type-details-caption-1-font);
+  letter-spacing: var(--type-details-caption-1-letter-spacing);
+  color: var(--color-neutral-700);
+}
+
 .cart-item-edit-link .dropin-button,
 .cart__action--wishlist-toggle .dropin-button {
   padding: 0;
