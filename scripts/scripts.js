@@ -22,6 +22,15 @@ import {
   decorateSections,
   IS_DA,
 } from './commerce.js';
+import {
+  runExperimentation,
+  runExperimentationLazy,
+} from './experiment-loader.js';
+
+const experimentationConfig = {
+  prodHost: 'main--pradkumar--pradeepadobe.aem.live',
+  audiences: {},
+};
 
 /*
  * Trusted Types default policy.
@@ -222,6 +231,7 @@ export function decorateMain(main) {
  */
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
+  await runExperimentation(doc, experimentationConfig);
   decorateTemplateAndTheme();
 
   const main = doc.querySelector('main');
@@ -266,6 +276,7 @@ async function loadLazy(doc) {
   loadFooter(doc.querySelector('body > footer'));
 
   await loadCommerceLazy();
+  await runExperimentationLazy(doc, experimentationConfig);
 
   loadCSS(`${window.hlx.codeBasePath}/styles/lazy-styles.css`);
   loadFonts();
