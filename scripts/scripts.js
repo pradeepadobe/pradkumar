@@ -188,6 +188,22 @@ function decorateButtons(main) {
 }
 
 /**
+ * Moves Universal Editor instrumentation attributes from one element to another,
+ * so editor anchors survive when a block rearranges its DOM.
+ * @param {Element} from The element to take the attributes from
+ * @param {Element} to The element to move the attributes to
+ */
+export function moveInstrumentation(from, to) {
+  [...from.attributes]
+    .map(({ name }) => name)
+    .filter((name) => name.startsWith('data-aue-') || name.startsWith('data-richtext-'))
+    .forEach((name) => {
+      to.setAttribute(name, from.getAttribute(name));
+      from.removeAttribute(name);
+    });
+}
+
+/**
  * Decorates the main element.
  * @param {Element} main The main element
  */
