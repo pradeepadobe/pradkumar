@@ -1,0 +1,30 @@
+.block.product-sku-list .product-sku-list__items {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+    gap: var(--spacing-medium);
+    list-style: none;
+    margin: var(--spacing-small) 0;
+    padding: 0;
+}
+
+.block.product-sku-list .product-sku-list__item a {
+    color: inherit;
+    display: block;
+    text-decoration: none;
+}
+
+.block.product-sku-list .product-sku-list__item img {
+    aspect-ratio: 1 / 1.25;
+    display: block;
+    object-fit: contain;
+    width: 100%;
+}
+
+.block.product-sku-list .product-sku-list__name {
+    margin: var(--spacing-xsmall) 0 0;
+}
+
+.block.product-sku-list .product-sku-list__price {
+    font-weight: 600;
+    margin: var(--spacing-xxsmall) 0 0;
+}
