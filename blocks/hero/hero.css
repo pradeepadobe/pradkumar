@@ -35,3 +35,14 @@
     padding: 40px 32px;
   }
 }
+.hero.green picture {
+  background-color: var(--color-neutral-900);
+}
+
+.hero.green p {
+  color: var(--color-neutral-50);
+}
+
+.hero.green.block h1 {
+    color: green;
+}
