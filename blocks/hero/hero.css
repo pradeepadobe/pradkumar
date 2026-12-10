@@ -35,6 +35,7 @@
     padding: 40px 32px;
   }
 }
+
 .hero.green picture {
   background-color: var(--color-neutral-900);
 }

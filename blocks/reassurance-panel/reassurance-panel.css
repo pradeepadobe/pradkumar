@@ -1,0 +1,46 @@
+.reassurance-panel > ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--spacing-medium);
+}
+
+.reassurance-panel .reassurance-panel-item {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: start;
+  gap: var(--spacing-small);
+}
+
+/* Fixed box reserves space before the icon loads (no layout shift) */
+.reassurance-panel .reassurance-panel-icon {
+  width: 48px;
+  height: 48px;
+  line-height: 0;
+}
+
+.reassurance-panel .reassurance-panel-icon picture,
+.reassurance-panel .reassurance-panel-icon img,
+.reassurance-panel .reassurance-panel-icon svg {
+  display: block;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+}
+
+.reassurance-panel .reassurance-panel-body h3 {
+  margin: 0 0 var(--spacing-xsmall);
+}
+
+.reassurance-panel .reassurance-panel-body p {
+  margin: 0;
+}
+
+@media (min-width: 900px) {
+  .reassurance-panel > ul {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--spacing-large);
+  }
+}
